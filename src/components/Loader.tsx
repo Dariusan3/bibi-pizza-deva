@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { getLenis } from "@/lib/scroll";
-import Logo from "./Logo";
+import Image from "next/image";
 
 /** Oven-door loader: wordmark, a filling ember line, then the door lifts. */
 export default function Loader() {
@@ -22,7 +22,7 @@ export default function Loader() {
 
     const intro = gsap.timeline({ paused: reduced });
     intro
-      .from(el.querySelector("[data-logo]"), { scale: 0.86, opacity: 0, clipPath: "inset(50% 0 50% 0 round 18px)", duration: 1.1, ease: "expo.out" })
+      .from(el.querySelector("[data-logo]"), { scale: 0.86, opacity: 0, clipPath: "inset(50% 0 50% 0 round 52px)", duration: 1.1, ease: "expo.out" })
       .from(el.querySelector("[data-sub]"), { opacity: 0, y: 10, duration: 0.6 }, "-=0.5");
 
     const fill = gsap.to(counter, {
@@ -92,13 +92,13 @@ export default function Loader() {
       style={{ clipPath: "inset(0 0 0 0)" }}
     >
       <div data-inner className="flex flex-col items-center gap-6">
-        <div data-logo style={{ clipPath: "inset(0 0 0 0 round 18px)" }}>
-          <Logo priority className="w-[min(360px,72vw)]" />
+        <div data-logo style={{ clipPath: "inset(0 0 0 0 round 52px)" }}>
+          <Image src="/brand/chef.webp" alt="Bibi's Pizza" width={500} height={500} priority sizes="240px" className="size-[min(240px,58vw)] rounded-[52px]" />
         </div>
         <div data-sub className="flex w-[min(320px,70vw)] items-center gap-4 text-cream-dim">
           <span className="kicker">Pizza · Deva</span>
           <span className="relative h-px flex-1 overflow-hidden bg-cream/15">
-            <span data-bar className="absolute inset-0 origin-left scale-x-0 bg-ember" />
+            <span data-bar className="absolute inset-0 origin-left bg-ember" style={{ transform: "scaleX(0)" }} />
           </span>
           <span data-count className="w-6 text-right text-sm tabular-nums">
             00

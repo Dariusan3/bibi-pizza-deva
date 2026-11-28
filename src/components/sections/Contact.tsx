@@ -82,7 +82,7 @@ export default function Contact() {
         <div className="flex flex-col gap-4 lg:col-span-7">
           <figure className="relative overflow-hidden rounded-[2rem] bg-ink">
             <Image
-              src="/adresa/locatie.jpg"
+              src="/adresa/locatie-bibis.jpg"
               alt="Bibi's Pizza văzută din stradă: clădire portocalie cu firma luminoasă, pe Strada Mihai Eminescu din Deva"
               width={950}
               height={876}
