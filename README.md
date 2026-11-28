@@ -15,7 +15,7 @@ npm run build && npm start
 | Meniu complet (20 pizze, 2 mărimi, sosuri, felie) | `src/data/menu.ts`, transcris din `public/meniu/meniu.png`; liniile marcate `VERIFICĂ` erau neclare în poză |
 | Adresă, telefoane, program, beneficii, Facebook, TikTok, Glovo, email | `src/data/site.ts` |
 | Recenzii Google | `src/data/reviews.ts` |
-| Poza locației (fețe blurate) | `public/adresa/locatie.jpg`; originalul rămâne doar local (în `.gitignore`) |
+| Poza locației (doar fețele blurate) | `public/adresa/locatie.jpg`; originalul rămâne doar local (în `.gitignore`) |
 | Pizzele „Favorite” (poze reale) | `src/data/signature.ts`, poze în `public/pizza/` |
 | Logo | `public/logo_bibi-pizza.jpeg`, decupaje în `public/brand/`, iconiță tab în `src/app/icon.png` |
 | Domeniu (SEO) | `NEXT_PUBLIC_SITE_URL` |
