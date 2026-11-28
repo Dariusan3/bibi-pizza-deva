@@ -1,0 +1,4 @@
+# never upload the unblurred storefront original
+public/adresa/adresa1.png
+.next
+node_modules
