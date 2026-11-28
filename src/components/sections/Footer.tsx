@@ -64,7 +64,7 @@ export default function Footer() {
         <a href="#top" className="mt-16 block overflow-hidden rounded-[1.5rem] shadow-[0_30px_80px_-20px_oklch(0.6_0.235_28/0.45)]">
           <Logo variant="banner" className="transition-transform duration-[1.2s] ease-out hover:scale-[1.02]" />
         </a>
-        <div className="mt-6 flex flex-col justify-between gap-2 text-sm text-cream/45 sm:flex-row">
+        <div className="mt-6 flex flex-col justify-between gap-2 text-sm text-cream/65 sm:flex-row">
           <span>© 2026 Bibi&apos;s Pizza Deva. Toate drepturile rezervate.</span>
           <span>{site.addressFull}</span>
         </div>

@@ -5,7 +5,7 @@ import { ClockIcon, FacebookIcon, GlovoIcon, MailIcon, PhoneIcon, PinIcon, Scoot
 
 const Row = ({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) => (
   <div className="flex gap-5 py-5">
-    <dt className="flex w-28 shrink-0 items-start gap-2 pt-1 text-sm font-semibold text-ink/55 md:w-32">
+    <dt className="flex w-28 shrink-0 items-start gap-2 pt-1 text-sm font-semibold text-ink/70 md:w-32">
       {icon} {label}
     </dt>
     <dd className="min-w-0 text-lg">{children}</dd>
@@ -29,7 +29,7 @@ export default function Contact() {
                 <br />
                 {site.postalCode} Deva, România
               </address>
-              <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm font-semibold text-tomato underline underline-offset-4">
+              <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm font-semibold text-tomato-deep underline underline-offset-4">
                 Deschide în Google Maps
               </a>
             </Row>
@@ -53,7 +53,7 @@ export default function Contact() {
                   </li>
                 ))}
               </ul>
-              <span className="text-sm text-ink/55">{site.hoursNote}</span>
+              <span className="text-sm text-ink/70">{site.hoursNote}</span>
             </Row>
             <Row icon={<ScooterIcon className="size-4" />} label="Livrare">
               Gratuită în Deva. Pentru împrejurimi, întreabă-ne la telefon. Takeaway disponibil.

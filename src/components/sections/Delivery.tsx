@@ -3,12 +3,11 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { site } from "@/data/site";
 import Image from "next/image";
 import { GlovoIcon, PhoneIcon } from "../icons";
 
-gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+gsap.registerPlugin(ScrollTrigger);
 
 const ROAD = "M60,330 C180,330 200,180 330,190 S520,330 640,250 S820,90 960,140 S1120,260 1160,200";
 
@@ -53,7 +52,13 @@ export default function Delivery() {
 
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ctx = gsap.context(() => {
+    let ctx: gsap.Context | undefined;
+    let cancelled = false;
+    // MotionPath only drives the scooter far below the fold: load it after hydration
+    import("gsap/MotionPathPlugin").then(({ MotionPathPlugin }) => {
+      if (cancelled) return;
+      gsap.registerPlugin(MotionPathPlugin);
+      ctx = gsap.context(() => {
       const road = root.current!.querySelector<SVGPathElement>("#road-draw")!;
       const len = road.getTotalLength();
       if (reduced) {
@@ -76,8 +81,13 @@ export default function Delivery() {
       gsap.to(".steam path", { y: -8, opacity: 0, repeat: -1, duration: 1.4, stagger: 0.5, ease: "sine.out" });
       gsap.to("[data-reveal-line] > *", { y: 0, yPercent: 0, duration: 1.2, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: root.current, start: "top 70%" } });
       gsap.to("[data-reveal]", { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 70%" } });
-    }, root);
-    return () => ctx.revert();
+      }, root);
+      ScrollTrigger.refresh();
+    });
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
   return (

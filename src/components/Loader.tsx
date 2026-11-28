@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { getLenis } from "@/lib/scroll";
-import Image from "next/image";
+import { CHEF_DATA_URI } from "@/lib/chef-image";
 
 /** Oven-door loader: wordmark, a filling ember line, then the door lifts. */
 export default function Loader() {
@@ -22,7 +22,8 @@ export default function Loader() {
 
     const intro = gsap.timeline({ paused: reduced });
     intro
-      .from(el.querySelector("[data-logo]"), { scale: 0.86, opacity: 0, clipPath: "inset(50% 0 50% 0 round 52px)", duration: 1.1, ease: "expo.out" })
+      // scale only: the chef stays visible in the server HTML so it paints at first render
+      .from(el.querySelector("[data-logo]"), { scale: 0.88, duration: 1.1, ease: "expo.out" })
       .from(el.querySelector("[data-sub]"), { opacity: 0, y: 10, duration: 0.6 }, "-=0.5");
 
     const fill = gsap.to(counter, {
@@ -40,6 +41,8 @@ export default function Loader() {
       if (done) return;
       done = true;
       fill.kill();
+      // the hero hides its copy now, while still covered, and reveals it during the wipe
+      window.dispatchEvent(new Event("loader-leaving"));
       gsap
         .timeline({
           onComplete: () => {
@@ -70,11 +73,15 @@ export default function Loader() {
         document.documentElement.style.overflow = "";
       };
     }
-    const onReady = () => setTimeout(finish, 600);
-    addEventListener("scene-ready", onReady, { once: true });
-    const safety = setTimeout(finish, 4500);
+    // The 3D scene loads later, on first interaction, so only wait for the fonts.
+    const t0 = performance.now();
+    let minWait: ReturnType<typeof setTimeout> | undefined;
+    document.fonts.ready.then(() => {
+      minWait = setTimeout(finish, Math.max(0, 900 - (performance.now() - t0)));
+    });
+    const safety = setTimeout(finish, 2500);
     return () => {
-      removeEventListener("scene-ready", onReady);
+      clearTimeout(minWait);
       clearTimeout(safety);
       document.documentElement.style.overflow = "";
     };
@@ -92,8 +99,9 @@ export default function Loader() {
       style={{ clipPath: "inset(0 0 0 0)" }}
     >
       <div data-inner className="flex flex-col items-center gap-6">
-        <div data-logo style={{ clipPath: "inset(0 0 0 0 round 52px)" }}>
-          <Image src="/brand/chef.webp" alt="Bibi's Pizza" width={500} height={500} priority sizes="240px" className="size-[min(240px,58vw)] rounded-[52px]" />
+        <div data-logo>
+          {/* eslint-disable-next-line @next/next/no-img-element -- inlined data URI, next/image cannot improve it */}
+          <img src={CHEF_DATA_URI} alt="Bibi's Pizza" width={360} height={360} className="size-32 rounded-[30px] md:size-60 md:rounded-[52px]" />
         </div>
         <div data-sub className="flex w-[min(320px,70vw)] items-center gap-4 text-cream-dim">
           <span className="kicker">Pizza · Deva</span>

@@ -154,7 +154,6 @@ body {
   z-index: 60;
   opacity: 0.07;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .8  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1.2s steps(6) infinite;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }
@@ -175,6 +174,9 @@ body {
 .js-motion [data-reveal] { opacity: 0; transform: translateY(40px); }
 .js-motion [data-reveal-line] > * { transform: translateY(105%); }
 .js-motion [data-reveal-line] { overflow: hidden; }
+/* hero copy stays painted under the loader; HeroStory animates it in */
+.js-motion #top [data-reveal] { opacity: 1; transform: none; }
+.js-motion #top [data-reveal-line] > * { transform: none; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }

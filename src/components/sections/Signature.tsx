@@ -9,7 +9,7 @@ import { signature } from "@/data/signature";
 gsap.registerPlugin(ScrollTrigger);
 
 const TONE = {
-  tomato: { bg: "bg-tomato", glow: "oklch(0.75 0.17 45 / 0.55)", accent: "text-gold" },
+  tomato: { bg: "bg-tomato-deep", glow: "oklch(0.75 0.17 45 / 0.55)", accent: "text-gold" },
   ember: { bg: "bg-[oklch(0.52_0.15_48)]", glow: "oklch(0.85 0.14 80 / 0.45)", accent: "text-cream" },
   gold: { bg: "bg-ink-2", glow: "oklch(0.72 0.17 55 / 0.45)", accent: "text-gold" },
   basil: { bg: "bg-[oklch(0.3_0.06_150)]", glow: "oklch(0.75 0.15 120 / 0.35)", accent: "text-gold" },
@@ -118,10 +118,10 @@ export default function Signature() {
                 <span className="absolute bottom-5 left-5 rounded-full bg-cream px-4 py-2 text-sm font-bold text-ink">{s.price}</span>
               </div>
               <div className="relative max-w-md">
-                <span className="display text-[5rem] leading-none text-cream/20">{s.kicker}</span>
+                <span aria-hidden className="display text-[5rem] leading-none text-cream/45">{s.kicker}</span>
                 <h3 className="display mt-2 text-[clamp(3rem,6vw,5.6rem)]">{s.title}</h3>
                 <p className={`accent mt-1 text-[clamp(1.6rem,2.6vw,2.4rem)] ${t.accent}`}>{s.accent}</p>
-                <p className="mt-5 max-w-xs text-lg text-cream/80">{s.copy}</p>
+                <p className="mt-5 max-w-xs text-lg text-cream">{s.copy}</p>
               </div>
             </article>
           );

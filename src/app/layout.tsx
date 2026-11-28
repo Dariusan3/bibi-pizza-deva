@@ -5,14 +5,14 @@ import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"], // preload only; latin-ext (ă ș ț) still loads on demand
   axes: ["opsz", "wdth"],
   display: "swap",
 });
 
 const gloock = Gloock({
   variable: "--font-gloock",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"], // preload only; latin-ext (ă ș ț) still loads on demand
   weight: "400",
   display: "swap",
 });

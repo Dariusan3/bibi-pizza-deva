@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,6 +18,26 @@ const INGREDIENTS = ["Mozzarella", "Roșii", "Busuioc", "Ciuperci", "Salam"];
 export default function HeroStory() {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  // Live 3D is heavy (three.js + a WebGL loop). Show a pre-rendered still first and
+  // only boot the scene once the visitor interacts, so the first load stays light.
+  const [live, setLive] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const events = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown", "scroll"] as const;
+    const start = () => {
+      setLive(true);
+      events.forEach((e) => removeEventListener(e, start));
+    };
+    const onReady = () => setSceneReady(true);
+    events.forEach((e) => addEventListener(e, start, { passive: true }));
+    addEventListener("scene-ready", onReady);
+    return () => {
+      events.forEach((e) => removeEventListener(e, start));
+      removeEventListener("scene-ready", onReady);
+    };
+  }, []);
 
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,13 +73,19 @@ export default function HeroStory() {
 
       if (reduced) return;
 
-      // hero entrance, after the loader lifts
-      const intro = gsap.timeline({ paused: true });
-      intro
-        .to("#top [data-reveal-line] > *", { y: 0, yPercent: 0, duration: 1.3, stagger: 0.09, ease: "expo.out" })
-        .to("#top [data-reveal]", { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: "power3.out" }, "-=0.9");
-      const play = () => intro.play();
-      addEventListener("loader-done", play, { once: true });
+      // Hero entrance. The copy is visible in the server HTML (good for LCP, and the
+      // loader covers it anyway); it is hidden only as the loader starts to leave.
+      const lines = "#top [data-reveal-line] > *";
+      const fades = "#top [data-reveal]";
+      const play = () => {
+        gsap.set(lines, { yPercent: 105 });
+        gsap.set(fades, { opacity: 0, y: 14 });
+        gsap
+          .timeline({ delay: 0.55 })
+          .to(lines, { yPercent: 0, duration: 1.3, stagger: 0.09, ease: "expo.out" })
+          .to(fades, { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: "power3.out" }, "-=0.9");
+      };
+      addEventListener("loader-leaving", play, { once: true });
 
       // hero copy leaves as the pizza comes forward
       gsap.to("[data-hero-copy]", {
@@ -89,6 +115,8 @@ export default function HeroStory() {
             opacity: 1,
             x: 0,
             ease: "none",
+            // dim only once the scrub starts (off-screen), not at load: keeps contrast audits honest
+            immediateRender: false,
             scrollTrigger: {
               trigger: "#ingrediente",
               start: `top+=${(i / all.length) * 55}% 60%`,
@@ -109,8 +137,18 @@ export default function HeroStory() {
       {/* fixed 3D stage */}
       <div ref={stage} className="pointer-events-none fixed inset-0 z-0" aria-hidden>
         <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_70%_45%,oklch(0.42_0.14_45/0.55),transparent_70%),radial-gradient(50%_40%_at_20%_90%,oklch(0.45_0.17_32/0.35),transparent_70%)] max-md:bg-[radial-gradient(90%_45%_at_50%_30%,oklch(0.42_0.14_45/0.6),transparent_70%)]" />
-        <div className="absolute inset-0">
-          <Experience />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/brand/hero-mobile.webp" />
+          <img
+            src="/brand/hero-desktop.webp"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${sceneReady ? "opacity-0" : "opacity-100"}`}
+          />
+        </picture>
+        <div className={`absolute inset-0 transition-opacity duration-700 ${sceneReady ? "opacity-100" : "opacity-0"}`}>
+          {live && <Experience />}
         </div>
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
       </div>

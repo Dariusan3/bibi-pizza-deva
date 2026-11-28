@@ -195,7 +195,7 @@ export default function Menu() {
             </div>
           </div>
 
-          <p className="mt-10 text-sm text-ink/55">
+          <p className="mt-10 text-sm text-ink/70">
             Prețuri în lei, conform meniului.{" "}
             <a href={site.menuImage} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-tomato decoration-2 underline-offset-4">
               Vezi meniul original (imagine)
