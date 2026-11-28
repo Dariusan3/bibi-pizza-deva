@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { mapQuery, site } from "@/data/site";
 import Socials from "../Socials";
 import { ClockIcon, FacebookIcon, GlovoIcon, MailIcon, PhoneIcon, PinIcon, ScooterIcon, WhatsAppIcon } from "../icons";
@@ -78,7 +79,22 @@ export default function Contact() {
           </ul>
         </div>
 
-        <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] bg-ink lg:col-span-7">
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          <figure className="relative overflow-hidden rounded-[2rem] bg-ink">
+            <Image
+              src="/adresa/locatie.jpg"
+              alt="Bibi's Pizza văzută din stradă: clădire portocalie cu firma luminoasă, pe Strada Mihai Eminescu din Deva"
+              width={950}
+              height={876}
+              sizes="(min-width:1024px) 58vw, 100vw"
+              className="aspect-[4/3] w-full object-cover object-[50%_45%]"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-6 pb-5 pt-16 text-cream">
+              <span className="display block text-[clamp(1.8rem,3.4vw,2.8rem)] leading-none">Caută clădirea portocalie.</span>
+              <span className="mt-2 block text-cream/85">{site.address}, Deva</span>
+            </figcaption>
+          </figure>
+          <div className="relative min-h-[420px] flex-1 overflow-hidden rounded-[2rem] bg-ink">
           <iframe
             title={`Hartă: Bibi's Pizza, ${site.addressFull}`}
             src={`https://www.google.com/maps?q=${mapQuery()}&z=16&output=embed`}
@@ -99,6 +115,7 @@ export default function Contact() {
             </span>
             <PinIcon className="size-6 shrink-0 text-tomato" />
           </a>
+          </div>
         </div>
       </div>
     </section>

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original storefront photo (people recognisable): keep local, publish locatie.jpg
+/public/adresa/adresa1.png
