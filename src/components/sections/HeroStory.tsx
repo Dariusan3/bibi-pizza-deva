@@ -157,8 +157,8 @@ export default function HeroStory() {
         {/* ---------- HERO ---------- */}
         <section id="top" aria-label="Bibi's Pizza Deva" className="relative flex min-h-[100svh] items-end px-5 pb-8 pt-24 md:items-center md:px-10 md:pb-16 lg:px-16">
           <div data-hero-copy className="relative mx-auto w-full max-w-[1400px]">
-            <div className="max-w-[min(780px,100%)] max-md:pt-[26svh]">
-              <h1 className="display text-[clamp(3.4rem,10.5vw,9.5rem)] text-cream">
+            <div className="max-w-[min(780px,100%)] max-md:pt-[20svh]">
+              <h1 className="display text-[clamp(3.2rem,min(10.5vw,14svh),9.5rem)] text-cream">
                 <span data-reveal-line className="block overflow-hidden pb-[0.04em]">
                   <span className="block">Gustul care</span>
                 </span>
@@ -174,7 +174,19 @@ export default function HeroStory() {
               <p data-reveal className="mt-5 max-w-md text-lg text-cream-dim md:mt-6 md:text-xl">
                 Pizza proaspătă, ingrediente de calitate și gust autentic.
               </p>
-              <div data-reveal className="mt-6 flex flex-wrap gap-3 md:mt-8">
+              <div data-reveal className="mt-4 flex max-w-xl items-center gap-4 rounded-3xl bg-gold px-4 py-3 text-ink shadow-[0_16px_50px_-12px_oklch(0.82_0.13_82/0.65)] md:mt-6 md:px-6 md:py-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-gold md:size-14">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 md:size-7" aria-hidden>
+                    <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+                  </svg>
+                </span>
+                <p>
+                  <span className="display block text-[clamp(1.45rem,2.5vw,2.2rem)] leading-[0.95]">{site.nightClaim}</span>
+                  <span className="mt-1 block text-base font-bold tabular-nums md:text-lg">Zilnic 12:00 – 03:00</span>
+                </p>
+              </div>
+
+              <div data-reveal className="mt-4 flex flex-wrap gap-3 md:mt-6">
                 <a
                   href="#meniu"
                   onClick={(e) => {
@@ -198,7 +210,7 @@ export default function HeroStory() {
               </div>
             </div>
 
-            <div data-reveal className="mt-8 flex flex-wrap items-end justify-between gap-6 border-t border-cream/10 pt-5 md:mt-16 md:pt-6">
+            <div data-reveal className="mt-8 flex flex-wrap items-end justify-between gap-6 border-t border-cream/10 pt-5 md:mt-8 md:pt-5">
               <a href={site.phoneHref} className="group flex items-center gap-4" aria-label={`Sună acum la ${site.phoneDisplay}`}>
                 <span className="grid size-12 place-items-center rounded-full bg-tomato text-cream transition-transform duration-500 group-hover:rotate-12">
                   <PhoneIcon />
@@ -216,9 +228,6 @@ export default function HeroStory() {
                 </span>
                 Derulează pentru poftă
               </div>
-              <span className="order-first rounded-full bg-cream/10 px-4 py-2 text-sm font-semibold text-gold md:order-none">
-                {site.nightClaim} · 12:00 – 03:00
-              </span>
             </div>
           </div>
         </section>
