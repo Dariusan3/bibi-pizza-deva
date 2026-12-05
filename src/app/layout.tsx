@@ -19,7 +19,7 @@ const gloock = Gloock({
 
 const title = "Bibi's Pizza Deva · Pizza proaspătă cu livrare în Deva";
 const description =
-  "Pizza cu suflet pentru toți, pe Strada Mihai Eminescu din Deva. Livrare gratuită în Deva, takeaway, reduceri pentru elevi. Comandă la 0729 640 633 sau pe WhatsApp.";
+  "Singurii din Deva care livrează pizza noaptea. Zilnic 12:00 – 03:00, livrare gratuită în Deva. Comandă la 0729 640 633 sau pe WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -63,6 +63,12 @@ const jsonLd = {
   slogan: "Pizza cu suflet pentru toți",
   description: site.description,
   telephone: site.phoneIntl,
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: site.opens,
+    closes: site.closes,
+  },
   email: site.email,
   servesCuisine: ["Pizza", "Italiană"],
   priceRange: "$$",

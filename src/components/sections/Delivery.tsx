@@ -109,7 +109,15 @@ export default function Delivery() {
           </p>
         </div>
 
-        <div data-map className="relative mt-14 overflow-hidden rounded-[2rem] bg-ink-2 md:mt-20">
+        <div data-reveal className="mt-12 flex flex-col gap-4 rounded-[2rem] bg-gold p-7 text-ink md:mt-16 md:flex-row md:items-center md:justify-between md:p-10">
+          <p className="display max-w-3xl text-[clamp(2.2rem,4.6vw,4rem)]">{site.nightClaim}.</p>
+          <div className="shrink-0">
+            <p className="font-semibold">Program zilnic</p>
+            <p className="display text-[clamp(2.4rem,4vw,3.4rem)] tabular-nums">12:00 – 03:00</p>
+          </div>
+        </div>
+
+        <div data-map className="relative mt-4 overflow-hidden rounded-[2rem] bg-ink-2 md:mt-6">
           <div aria-hidden className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(oklch(0.95_0.03_85/0.25)_1px,transparent_1px),linear-gradient(90deg,oklch(0.95_0.03_85/0.25)_1px,transparent_1px)] [background-size:48px_48px]" />
           <svg viewBox="0 0 1220 420" className="relative block w-full" role="img" aria-label="Ilustrație: scuterul de livrare pleacă de la Bibi's Pizza spre casele din Deva și împrejurimi">
             {/* surroundings ring */}

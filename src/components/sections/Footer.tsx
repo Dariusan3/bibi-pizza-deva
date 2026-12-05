@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="mt-16 grid gap-10 border-t border-cream/10 pt-10 sm:grid-cols-3">
           <div>
             <Logo className="w-36" />
-            <p className="mt-4 max-w-xs text-cream-dim">Pizza cu suflet pentru toți. Livrare gratuită în Deva, takeaway și reduceri pentru elevi.</p>
+            <p className="mt-4 max-w-xs text-cream-dim">Pizza cu suflet pentru toți. Zilnic 12:00 – 03:00. {site.nightClaim}.</p>
           </div>
           <nav aria-label="Navigare subsol">
             <ul className="grid grid-cols-2 gap-2">

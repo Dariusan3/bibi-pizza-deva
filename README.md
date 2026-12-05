@@ -20,7 +20,7 @@ npm run build && npm start
 | Logo | `public/logo_bibi-pizza.jpeg`, decupaje în `public/brand/`, iconiță tab în `src/app/icon.png` |
 | Domeniu (SEO) | `NEXT_PUBLIC_SITE_URL` |
 
-De confirmat cu proprietarul: ora de deschidere (Google arată doar „închide la 22”), băuturi (nu apar în meniu), rândurile `VERIFICĂ` din meniu.
+De confirmat cu proprietarul: băuturi (nu apar în meniu), rândurile `VERIFICĂ` din meniu.
 
 ## Arhitectură
 - `src/components/three/*`: pizza 3D procedurală (8 felii, toppinguri, texturi pictate pe canvas, zero imagini descărcate), ingrediente plutitoare, particule.

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/data/site";
-import { ArrowIcon, BagIcon, GlovoIcon, PhoneIcon, ScooterIcon, WhatsAppIcon } from "../icons";
+import { ArrowIcon, BagIcon, ClockIcon, GlovoIcon, PhoneIcon, ScooterIcon, WhatsAppIcon } from "../icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -117,6 +117,9 @@ export default function Order() {
         <ul data-reveal className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-cream/90">
           <li className="flex items-center gap-2">
             <ScooterIcon /> Livrare gratuită în Deva
+          </li>
+          <li className="flex items-center gap-2 font-semibold text-gold">
+            <ClockIcon /> Zilnic 12:00 – 03:00
           </li>
           <li className="flex items-center gap-2">
             <PhoneIcon /> Sau la{" "}

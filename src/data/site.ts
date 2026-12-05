@@ -28,12 +28,13 @@ export const site = {
   postalCode: "330172",
   addressFull: "Strada Mihai Eminescu, 330172 Deva, România",
 
-  /**
-   * Program: Google arată doar „Închide la 22”. Ora de deschidere nu e publică.
-   * Când o afli, înlocuiește ex: [{ days: "Luni – Duminică", hours: "10:00 – 22:00" }]
-   */
-  hours: [{ days: "Închidem la", hours: "22:00" }] as { days: string; hours: string }[],
-  hoursNote: "Ora de deschidere se confirmă la telefon.",
+  /** Program confirmat de proprietar (05.12.2026). Închiderea e după miezul nopții. */
+  hours: [{ days: "Zilnic", hours: "12:00 – 03:00" }] as { days: string; hours: string }[],
+  opens: "12:00",
+  closes: "03:00",
+  hoursNote: "Livrăm și noaptea.",
+  /** Afirmația proprietarului. */
+  nightClaim: "Singurii din Deva care livrează noaptea",
 
   perks: {
     freeDelivery: "Livrare gratuită în Deva",

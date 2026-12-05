@@ -21,12 +21,12 @@ Generous and unpretentious, never fine-dining stiff. No em dashes in copy.
 - Address: Strada Mihai Eminescu, 330172 Deva. Phones 0729 640 633 and 0771 538 367 (menu).
 - Social: Facebook (profile.php?id=61595353293385), TikTok @bibis.pizza.deva, Glovo store. Links in src/data/site.ts.
 - Livrare GRATUITĂ în Deva (surroundings: ask by phone). Takeaway. Reduceri elevi în locație cu carnetul. Opțiuni vegetariene.
-- Closes at 22:00 (Google). Opening hour unknown.
+- Open daily 12:00 – 03:00 (owner, 2026-12-05). Owner claim: "singurii din Deva care livrează noaptea".
 - Full menu + prices: src/data/menu.ts, transcribed from public/meniu/meniu.png (no drinks on the menu).
 - Google: 5/5 from 19 reviews (src/data/reviews.ts). Do not add aggregateRating to JSON-LD (self-serving).
 
 ## Facts we must NOT invent
-Drinks, opening hour, delivery cost outside Deva, ratings beyond the Google numbers, oven/dough process.
+Drinks, delivery cost outside Deva, ratings beyond the Google numbers, oven/dough process.
 
 ## Anti-references
 - NOT a delivery-app clone (no Glovo/Tazz card grids).

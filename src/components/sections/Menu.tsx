@@ -87,7 +87,7 @@ export default function Menu() {
     <section ref={root} id="meniu" aria-labelledby="meniu-title" className="relative z-20">
       <div data-curtain className="overflow-clip rounded-t-[48px] bg-cream text-ink shadow-[0_-40px_120px_-20px_oklch(0.6_0.235_28/0.45)]">
         <Marquee
-          words={["Pizza", "Pizza specială", "Pizza la felie", "Takeaway", "Livrare gratuită în Deva"]}
+          words={["Pizza", "Pizza specială", "Pizza la felie", "Takeaway", "Livrare gratuită în Deva", "Livrăm și noaptea"]}
           className="bg-tomato py-4 text-cream md:py-5"
           itemClass="text-[clamp(2rem,5vw,4rem)]"
         />

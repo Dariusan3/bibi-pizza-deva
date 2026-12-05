@@ -217,7 +217,7 @@ export default function HeroStory() {
                 Derulează pentru poftă
               </div>
               <span className="order-first rounded-full bg-cream/10 px-4 py-2 text-sm font-semibold text-gold md:order-none">
-                Livrare gratuită în Deva
+                {site.nightClaim} · 12:00 – 03:00
               </span>
             </div>
           </div>
