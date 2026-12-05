@@ -181,8 +181,8 @@ export default function HeroStory() {
                   </svg>
                 </span>
                 <p>
-                  <span className="display block text-[clamp(1.45rem,2.5vw,2.2rem)] leading-[0.95]">{site.nightClaim}</span>
-                  <span className="mt-1 block text-base font-bold tabular-nums md:text-lg">Zilnic 12:00 – 03:00</span>
+                  <span className="accent block text-balance text-[clamp(1.25rem,1.9vw,1.7rem)] leading-[1.15]">{site.nightClaim}</span>
+                  <span className="mt-1.5 block text-sm font-semibold uppercase tracking-[0.08em] tabular-nums md:text-base">Zilnic 12:00 – 03:00</span>
                 </p>
               </div>
 
