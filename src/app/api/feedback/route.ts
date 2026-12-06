@@ -13,7 +13,9 @@ function limited(ip: string) {
   }
   recent.push(now);
   hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) if (!v.some((t) => now - t < 10 * 60_000)) hits.delete(k);
+  }
   return false;
 }
 
@@ -30,7 +32,13 @@ export async function POST(request: Request) {
     if (!sameHost) return json({ ok: false, error: "forbidden" }, 403);
   }
 
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  // Vercel sets these itself and overwrites anything the client sends
+  const h = request.headers;
+  const ip =
+    h.get("x-vercel-forwarded-for")?.split(",")[0].trim() ||
+    h.get("x-real-ip")?.trim() ||
+    (h.get("x-forwarded-for") ?? "").split(",")[0].trim() ||
+    "unknown";
   if (limited(ip)) return json({ ok: false, error: "too-many" }, 429);
 
   let body: Record<string, unknown>;

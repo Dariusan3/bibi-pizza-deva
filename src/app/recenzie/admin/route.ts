@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { MAX_SHOWN, readFeedback } from "@/lib/feedback";
+import { readFeedback } from "@/lib/feedback";
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -28,7 +28,8 @@ const deny = () =>
 
 export async function GET(request: Request) {
   if (!authorized(request)) return deny();
-  const rows = await readFeedback();
+  const cursor = new URL(request.url).searchParams.get("cursor") ?? undefined;
+  const { rows, next } = await readFeedback(cursor);
   const body = rows
     .map(
       (r) =>
@@ -41,10 +42,10 @@ h1{font-size:22px;margin:0 0 4px;color:#eebb58}p{color:#b9ab97;margin:0 0 20px;f
 .w{overflow-x:auto;border:1px solid #3a2c22;border-radius:14px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
 th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #2a1f18}th{color:#eebb58;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
 tr:last-child td{border-bottom:0}.d{white-space:nowrap;color:#b9ab97}.r{color:#eebb58;font-weight:700;white-space:nowrap}td{white-space:pre-wrap;word-break:break-word}
-.e{padding:40px;text-align:center;color:#b9ab97}</style></head><body><h1>Feedback privat</h1><p>${rows.length} ${rows.length === 1 ? "mesaj" : "mesaje"}, cele mai noi primele (cel mult ultimele ${MAX_SHOWN}). Doar tu le vezi.</p>${
+.e{padding:40px;text-align:center;color:#b9ab97}a{color:#eebb58}</style></head><body><h1>Feedback privat</h1><p>${rows.length} ${rows.length === 1 ? "mesaj" : "mesaje"} pe pagină, cele mai noi primele. Doar tu le vezi.${cursor ? ' <a href="/recenzie/admin">← Cele mai noi</a>' : ""}</p>${
     rows.length
       ? `<div class="w"><table><thead><tr><th>Data</th><th>Stele</th><th>Mesaj</th><th>Contact</th></tr></thead><tbody>${body}</tbody></table></div>`
       : '<div class="w"><div class="e">Niciun mesaj încă.</div></div>'
-  }</body></html>`;
+  }${next ? `<p style="margin-top:18px"><a href="/recenzie/admin?cursor=${encodeURIComponent(next)}">Mesaje mai vechi →</a></p>` : ""}</body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }

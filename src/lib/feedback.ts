@@ -5,7 +5,7 @@ import { get, list, put } from "@vercel/blob";
 
 export type Feedback = { id: string; ts: string; rating: number; message: string; contact: string };
 
-export const MAX_SHOWN = 200;
+export const MAX_SHOWN = 100;
 const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 const devFile = path.join(process.cwd(), ".feedback", "feedback.jsonl");
 
@@ -29,20 +29,18 @@ export async function saveFeedback(input: Omit<Feedback, "id" | "ts">): Promise<
   return rec;
 }
 
-export async function readFeedback(): Promise<Feedback[]> {
+export type FeedbackPage = { rows: Feedback[]; next?: string };
+
+export async function readFeedback(cursor?: string): Promise<FeedbackPage> {
   if (!useBlob) {
     try {
       const raw = await fs.readFile(devFile, "utf8");
-      return raw
-        .split("\n")
-        .filter(Boolean)
-        .map((l) => JSON.parse(l) as Feedback)
-        .reverse();
+      return { rows: raw.split("\n").filter(Boolean).map((l) => JSON.parse(l) as Feedback).reverse() };
     } catch {
-      return [];
+      return { rows: [] };
     }
   }
-  const page = await list({ prefix: "feedback/", limit: MAX_SHOWN });
+  const page = await list({ prefix: "feedback/", limit: MAX_SHOWN, cursor });
   const rows = await Promise.all(
     page.blobs.map(async (b) => {
       const res = await get(b.pathname, { access: "private" });
@@ -54,5 +52,8 @@ export async function readFeedback(): Promise<Feedback[]> {
       }
     }),
   );
-  return rows.filter((r): r is Feedback => r !== null).sort((a, b) => b.ts.localeCompare(a.ts));
+  return {
+    rows: rows.filter((r): r is Feedback => r !== null).sort((a, b) => b.ts.localeCompare(a.ts)),
+    next: page.hasMore ? page.cursor : undefined,
+  };
 }
