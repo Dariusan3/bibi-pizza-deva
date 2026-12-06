@@ -15,6 +15,8 @@ function limited(ip: string) {
   hits.set(ip, recent);
   if (hits.size > 5000) {
     for (const [k, v] of hits) if (!v.some((t) => now - t < 10 * 60_000)) hits.delete(k);
+    // hard cap: drop the oldest keys if many distinct IPs are still inside the window
+    while (hits.size > 5000) hits.delete(hits.keys().next().value as string);
   }
   return false;
 }
