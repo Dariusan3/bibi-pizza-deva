@@ -2,8 +2,36 @@ import { canStore, saveFeedback } from "@/lib/feedback";
 
 const json = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
+// Best effort per server instance (no shared store on Hobby): 5 messages / 10 min / IP.
+const hits = new Map<string, number[]>();
+function limited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000);
+  if (recent.length >= 5) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return false;
+}
+
 export async function POST(request: Request) {
   if (!canStore()) return json({ ok: false, error: "storage-not-configured" }, 503);
+
+  // only our own pages may post (browsers always send Origin on fetch POST)
+  const origin = request.headers.get("origin");
+  if (origin) {
+    let sameHost = false;
+    try {
+      sameHost = new URL(origin).host === request.headers.get("host");
+    } catch {}
+    if (!sameHost) return json({ ok: false, error: "forbidden" }, 403);
+  }
+
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  if (limited(ip)) return json({ ok: false, error: "too-many" }, 429);
 
   let body: Record<string, unknown>;
   try {

@@ -5,6 +5,7 @@ import { get, list, put } from "@vercel/blob";
 
 export type Feedback = { id: string; ts: string; rating: number; message: string; contact: string };
 
+export const MAX_SHOWN = 200;
 const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 const devFile = path.join(process.cwd(), ".feedback", "feedback.jsonl");
 
@@ -14,7 +15,9 @@ export const canStore = () => useBlob || process.env.NODE_ENV !== "production";
 export async function saveFeedback(input: Omit<Feedback, "id" | "ts">): Promise<Feedback> {
   const rec: Feedback = { id: randomUUID(), ts: new Date().toISOString(), ...input };
   if (useBlob) {
-    await put(`feedback/${rec.ts}-${rec.id}.json`, JSON.stringify(rec), {
+    // reversed timestamp: newest sorts first, so one list page is always "the latest N"
+    const newestFirst = String(9_999_999_999_999 - Date.now()).padStart(13, "0");
+    await put(`feedback/${newestFirst}-${rec.id}.json`, JSON.stringify(rec), {
       access: "private",
       contentType: "application/json",
       addRandomSuffix: false,
@@ -39,23 +42,17 @@ export async function readFeedback(): Promise<Feedback[]> {
       return [];
     }
   }
-  const out: Feedback[] = [];
-  let cursor: string | undefined;
-  do {
-    const page = await list({ prefix: "feedback/", cursor, limit: 200 });
-    const rows = await Promise.all(
-      page.blobs.map(async (b) => {
-        const res = await get(b.pathname, { access: "private" });
-        if (!res || res.statusCode !== 200) return null;
-        try {
-          return JSON.parse(await new Response(res.stream).text()) as Feedback;
-        } catch {
-          return null;
-        }
-      }),
-    );
-    out.push(...rows.filter((r): r is Feedback => r !== null));
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-  return out.sort((a, b) => b.ts.localeCompare(a.ts));
+  const page = await list({ prefix: "feedback/", limit: MAX_SHOWN });
+  const rows = await Promise.all(
+    page.blobs.map(async (b) => {
+      const res = await get(b.pathname, { access: "private" });
+      if (!res || res.statusCode !== 200) return null;
+      try {
+        return JSON.parse(await new Response(res.stream).text()) as Feedback;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  return rows.filter((r): r is Feedback => r !== null).sort((a, b) => b.ts.localeCompare(a.ts));
 }
