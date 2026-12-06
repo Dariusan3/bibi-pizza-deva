@@ -140,8 +140,8 @@ export default function ReviewFlow() {
     }
     setCopied(copy && t ? (ok ? t : "") : null);
     setView("google");
-    // longer pause when there is text to paste, so the instruction can be read
-    later(() => window.location.assign(reviewUrl), t && copy ? 3500 : reduced ? 400 : 1600);
+    // with text to paste the person opens Google themselves with the button
+    if (!(t && copy)) later(() => window.location.assign(reviewUrl), reduced ? 400 : 1600);
   };
 
   const copyAgain = () => {
@@ -245,7 +245,7 @@ export default function ReviewFlow() {
               ✓
             </div>
             <h1 className={s.h1} style={{ fontSize: 26 }}>
-              Te ducem pe Google
+              {copied ? "Ultimul pas: Google" : "Te ducem pe Google"}
             </h1>
             {copied ? (
               <>
@@ -271,13 +271,15 @@ export default function ReviewFlow() {
             <div className={s.gStars} aria-hidden>
               ★★★★★
             </div>
-            <div className={s.loader} />
-            <p className={s.hint}>
-              Te ducem automat în câteva secunde.{" "}
-              <a href={reviewUrl} style={{ color: "#eebb58", fontWeight: 600 }}>
-                Deschide Google acum
-              </a>
-            </p>
+            <a className={`${s.btn} ${s.btnGold}`} href={reviewUrl}>
+              Deschide Google și lasă recenzia
+            </a>
+            {copied === null && (
+              <>
+                <div className={s.loader} />
+                <p className={s.hint}>Te ducem automat în câteva secunde.</p>
+              </>
+            )}
           </section>
         )}
 
