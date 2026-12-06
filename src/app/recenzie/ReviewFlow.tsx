@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 import Logo from "@/components/Logo";
 import "./review.css";
 
-const names = ["quote", "page", "fx", "card", "logo", "chefWrap", "ring", "chef", "eyebrow", "h1", "lead", "stars", "star", "lit", "hint", "proof", "view", "field", "chips", "chip", "btn", "btnGold", "link", "fbTitle", "sub", "badge", "gStars", "loader", "err", "foot", "hp"] as const;
+const names = ["cta", "step", "num", "quote", "page", "fx", "card", "logo", "chefWrap", "ring", "chef", "eyebrow", "h1", "lead", "stars", "star", "lit", "hint", "proof", "view", "field", "chips", "chip", "btn", "btnGold", "link", "fbTitle", "sub", "badge", "gStars", "loader", "err", "foot", "hp"] as const;
 const s = Object.fromEntries(names.map((n) => [n, `rv-${n}`])) as Record<(typeof names)[number], string>;
 
 type View = "rate" | "compose" | "google" | "feedback" | "thanks";
@@ -241,43 +241,60 @@ export default function ReviewFlow() {
 
         {view === "google" && (
           <section className={s.view} aria-live="polite">
-            <div className={s.badge} aria-hidden>
-              ✓
-            </div>
-            <h1 className={s.h1} style={{ fontSize: 26 }}>
-              {copied ? "Ultimul pas: Google" : "Te ducem pe Google"}
-            </h1>
             {copied ? (
               <>
-                <p className={s.lead} style={{ marginBottom: 10 }}>
-                  <b style={{ color: "#eebb58" }}>Textul tău e copiat.</b> Pe Google{" "}
-                  {touch ? "apasă lung în casetă și alege Lipește (Paste)" : "apasă Cmd+V (Mac) sau Ctrl+V (Windows) în casetă"}, apoi alege stelele și trimite.
+                <h1 className={s.h1} style={{ fontSize: 26, marginBottom: 10 }}>
+                  Ultimul pas: <em>Google</em>
+                </h1>
+                <p className={s.step}>
+                  <span className={s.num}>1</span> Textul tău e copiat ✓
                 </p>
                 <blockquote className={s.quote}>{copied}</blockquote>
+                <p className={s.step} style={{ marginTop: 14 }}>
+                  <span className={s.num}>2</span> Apasă butonul
+                </p>
+                <a className={s.cta} href={reviewUrl}>
+                  Deschide Google și lasă recenzia <span aria-hidden>→</span>
+                </a>
+                <p className={s.step} style={{ marginTop: 14 }}>
+                  <span className={s.num}>3</span>
+                  <span>
+                    Pe Google {touch ? "apasă lung în casetă și alege Lipește (Paste)" : "apasă Cmd+V (Mac) sau Ctrl+V (Windows) în casetă"}, alege stelele și trimite
+                  </span>
+                </p>
+                <button type="button" className={s.link} onClick={copyAgain}>
+                  Copiază din nou
+                </button>
               </>
             ) : (
               <>
-                <p className={s.lead} style={{ marginBottom: 10 }}>
-                  {copied === "" ? "Nu am putut copia automat textul. Copiază-l de mai jos, apoi lipește-l pe Google." : "Alege câte stele crezi că merităm și scrie-ne pe Google."}
-                </p>
-                {copied === "" && <blockquote className={s.quote}>{text.trim()}</blockquote>}
-              </>
-            )}
-            {copied !== null && (
-              <button type="button" className={s.link} style={{ marginTop: 0 }} onClick={() => (copied === "" ? setCopied(text.trim()) : copyAgain())}>
-                {copied === "" ? "Copiază textul" : "Copiază din nou"}
-              </button>
-            )}
-            <div className={s.gStars} aria-hidden>
-              ★★★★★
-            </div>
-            <a className={`${s.btn} ${s.btnGold}`} href={reviewUrl}>
-              Deschide Google și lasă recenzia
-            </a>
-            {copied === null && (
-              <>
-                <div className={s.loader} />
-                <p className={s.hint}>Te ducem automat în câteva secunde.</p>
+                <h1 className={s.h1} style={{ fontSize: 26 }}>
+                  {copied === "" ? "Copiază textul" : "Te ducem pe Google"}
+                </h1>
+                {copied === "" ? (
+                  <>
+                    <p className={s.lead} style={{ marginBottom: 10 }}>
+                      Nu am putut copia automat textul. Copiază-l de mai jos, apoi lipește-l pe Google.
+                    </p>
+                    <blockquote className={s.quote}>{text.trim()}</blockquote>
+                    <button type="button" className={s.link} onClick={() => setCopied(text.trim())}>
+                      Copiază textul
+                    </button>
+                  </>
+                ) : (
+                  <p className={s.lead} style={{ marginBottom: 14 }}>
+                    Alege câte stele crezi că merităm și scrie-ne pe Google.
+                  </p>
+                )}
+                <a className={s.cta} href={reviewUrl}>
+                  Deschide Google și lasă recenzia <span aria-hidden>→</span>
+                </a>
+                {copied === null && (
+                  <>
+                    <div className={s.loader} />
+                    <p className={s.hint}>Te ducem automat în câteva secunde.</p>
+                  </>
+                )}
               </>
             )}
           </section>
