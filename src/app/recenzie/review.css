@@ -333,3 +333,17 @@ input.field {
     animation: none;
   }
 }
+
+.rv-quote {
+  margin: 0 0 6px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #fff;
+  background: rgba(238, 187, 88, 0.1);
+  border: 1px dashed rgba(238, 187, 88, 0.5);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

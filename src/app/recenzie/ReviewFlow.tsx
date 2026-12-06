@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 import Logo from "@/components/Logo";
 import "./review.css";
 
-const names = ["page", "fx", "card", "logo", "chefWrap", "ring", "chef", "eyebrow", "h1", "lead", "stars", "star", "lit", "hint", "proof", "view", "field", "chips", "chip", "btn", "btnGold", "link", "fbTitle", "sub", "badge", "gStars", "loader", "err", "foot", "hp"] as const;
+const names = ["quote", "page", "fx", "card", "logo", "chefWrap", "ring", "chef", "eyebrow", "h1", "lead", "stars", "star", "lit", "hint", "proof", "view", "field", "chips", "chip", "btn", "btnGold", "link", "fbTitle", "sub", "badge", "gStars", "loader", "err", "foot", "hp"] as const;
 const s = Object.fromEntries(names.map((n) => [n, `rv-${n}`])) as Record<(typeof names)[number], string>;
 
 type View = "rate" | "compose" | "google" | "feedback" | "thanks";
@@ -107,7 +107,14 @@ export default function ReviewFlow() {
   const [trap, setTrap] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [touch, setTouch] = useState(true);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- pointer type needs the DOM
+    setTouch(matchMedia("(pointer: coarse)").matches);
+  }, []);
 
   useEffect(() => {
     const t = timers.current;
@@ -122,11 +129,23 @@ export default function ReviewFlow() {
     later(() => setView(v >= 4 ? "compose" : "feedback"), reduced ? 0 : v >= 4 ? 520 : 260);
   };
 
-  const toGoogle = (copy: boolean) => {
+  const toGoogle = async (copy: boolean) => {
     const t = text.trim();
-    if (copy && t) navigator.clipboard?.writeText(t).catch(() => {});
+    let ok = false;
+    if (copy && t) {
+      try {
+        await navigator.clipboard.writeText(t);
+        ok = true;
+      } catch {}
+    }
+    setCopied(copy && t ? (ok ? t : "") : null);
     setView("google");
-    later(() => window.location.assign(reviewUrl), reduced ? 400 : 1600);
+    // longer pause when there is text to paste, so the instruction can be read
+    later(() => window.location.assign(reviewUrl), t && copy ? 3500 : reduced ? 400 : 1600);
+  };
+
+  const copyAgain = () => {
+    if (copied) navigator.clipboard?.writeText(copied).catch(() => {});
   };
 
   const sendFeedback = async () => {
@@ -228,17 +247,35 @@ export default function ReviewFlow() {
             <h1 className={s.h1} style={{ fontSize: 26 }}>
               Te ducem pe Google
             </h1>
-            <p className={s.lead} style={{ marginBottom: 6 }}>
-              Dacă ți-am copiat textul, apasă lung în casetă și alege Paste. Alege stelele și trimite.
-            </p>
+            {copied ? (
+              <>
+                <p className={s.lead} style={{ marginBottom: 10 }}>
+                  <b style={{ color: "#eebb58" }}>Textul tău e copiat.</b> Pe Google{" "}
+                  {touch ? "apasă lung în casetă și alege Lipește (Paste)" : "apasă Cmd+V (Mac) sau Ctrl+V (Windows) în casetă"}, apoi alege stelele și trimite.
+                </p>
+                <blockquote className={s.quote}>{copied}</blockquote>
+              </>
+            ) : (
+              <>
+                <p className={s.lead} style={{ marginBottom: 10 }}>
+                  {copied === "" ? "Nu am putut copia automat textul. Copiază-l de mai jos, apoi lipește-l pe Google." : "Alege câte stele crezi că merităm și scrie-ne pe Google."}
+                </p>
+                {copied === "" && <blockquote className={s.quote}>{text.trim()}</blockquote>}
+              </>
+            )}
+            {copied !== null && (
+              <button type="button" className={s.link} style={{ marginTop: 0 }} onClick={() => (copied === "" ? setCopied(text.trim()) : copyAgain())}>
+                {copied === "" ? "Copiază textul" : "Copiază din nou"}
+              </button>
+            )}
             <div className={s.gStars} aria-hidden>
               ★★★★★
             </div>
             <div className={s.loader} />
             <p className={s.hint}>
-              Nu se deschide?{" "}
+              Te ducem automat în câteva secunde.{" "}
               <a href={reviewUrl} style={{ color: "#eebb58", fontWeight: 600 }}>
-                Apasă aici
+                Deschide Google acum
               </a>
             </p>
           </section>
