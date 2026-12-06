@@ -42,7 +42,7 @@ Setări (variabile de mediu în Vercel):
 
 | Variabilă | Ce face |
 |---|---|
-| `BLOB_READ_WRITE_TOKEN` | stocarea privată a mesajelor (Vercel Blob). Fără ea, în producție formularul răspunde 503 și afișează linkul de WhatsApp |
+| `BLOB_STORE_ID` (sau `BLOB_READ_WRITE_TOKEN`) | stocarea privată a mesajelor (Vercel Blob). Fără ea, în producție formularul răspunde 503 și afișează linkul de WhatsApp |
 | `FEEDBACK_PASS` | parola panoului `/recenzie/admin` (utilizator implicit `admin`, schimbabil cu `FEEDBACK_USER`) |
 
 Linkul către fereastra de recenzie Google se pune în `src/data/site.ts`, câmpul `googleReviewUrl`. Planul și șabloanele originale se păstrează local, în afara repository-ului.

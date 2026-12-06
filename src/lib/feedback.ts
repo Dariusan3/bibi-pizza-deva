@@ -6,7 +6,7 @@ import { get, list, put } from "@vercel/blob";
 export type Feedback = { id: string; ts: string; rating: number; message: string; contact: string };
 
 export const MAX_SHOWN = 100;
-const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const devFile = path.join(process.cwd(), ".feedback", "feedback.jsonl");
 
 /** True when feedback can actually be stored (Blob in production, a local file in dev). */
