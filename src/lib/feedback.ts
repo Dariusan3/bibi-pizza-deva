@@ -1,0 +1,61 @@
+import { randomUUID } from "node:crypto";
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { get, list, put } from "@vercel/blob";
+
+export type Feedback = { id: string; ts: string; rating: number; message: string; contact: string };
+
+const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const devFile = path.join(process.cwd(), ".feedback", "feedback.jsonl");
+
+/** True when feedback can actually be stored (Blob in production, a local file in dev). */
+export const canStore = () => useBlob || process.env.NODE_ENV !== "production";
+
+export async function saveFeedback(input: Omit<Feedback, "id" | "ts">): Promise<Feedback> {
+  const rec: Feedback = { id: randomUUID(), ts: new Date().toISOString(), ...input };
+  if (useBlob) {
+    await put(`feedback/${rec.ts}-${rec.id}.json`, JSON.stringify(rec), {
+      access: "private",
+      contentType: "application/json",
+      addRandomSuffix: false,
+    });
+  } else {
+    await fs.mkdir(path.dirname(devFile), { recursive: true });
+    await fs.appendFile(devFile, JSON.stringify(rec) + "\n");
+  }
+  return rec;
+}
+
+export async function readFeedback(): Promise<Feedback[]> {
+  if (!useBlob) {
+    try {
+      const raw = await fs.readFile(devFile, "utf8");
+      return raw
+        .split("\n")
+        .filter(Boolean)
+        .map((l) => JSON.parse(l) as Feedback)
+        .reverse();
+    } catch {
+      return [];
+    }
+  }
+  const out: Feedback[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await list({ prefix: "feedback/", cursor, limit: 200 });
+    const rows = await Promise.all(
+      page.blobs.map(async (b) => {
+        const res = await get(b.pathname, { access: "private" });
+        if (!res || res.statusCode !== 200) return null;
+        try {
+          return JSON.parse(await new Response(res.stream).text()) as Feedback;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    out.push(...rows.filter((r): r is Feedback => r !== null));
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return out.sort((a, b) => b.ts.localeCompare(a.ts));
+}

@@ -42,6 +42,13 @@ export const site = {
     vegetarian: "Opțiuni vegetariene",
   },
 
+  /**
+   * Link direct la fereastra de recenzie Google. Se ia din Google Business Profile
+   * (Cere recenzii, copiază linkul, de forma https://g.page/r/XXXX/review) sau din
+   * https://search.google.com/local/writereview?placeid=PLACE_ID
+   * Până se completează, pagina /recenzie trimite oamenii la fișa din Google Maps.
+   */
+  googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJuecwC6jzTkcRH4blqb9SpXc" as string | null,
   googleReviewsHref: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Bibi's Pizza, Strada Mihai Eminescu, Deva"),
   menuImage: "/meniu/meniu.png",
 

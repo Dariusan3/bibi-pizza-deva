@@ -29,3 +29,20 @@ De confirmat cu proprietarul: băuturi (nu apar în meniu), rândurile `VERIFIC�
 - Mobil: DPR ≤ 1.5, mai puține particule/ingrediente, fără umbre. `prefers-reduced-motion`: fără Lenis, fără loader, fără animații de reveal, pizza statică.
 
 Design lock: `PRODUCT.md`, `DESIGN.md`. Citește-le înainte de modificări de design.
+
+## Pagina de recenzii (`/recenzie`)
+
+Pentru card NFC / cod QR. Pagina e `noindex` și nu apare în sitemap.
+
+- 4-5 stele: omul scrie pe scurt, textul i se copiază, e dus pe Google.
+- 1-3 stele: formular privat către echipă (`/api/feedback`). **La final primește și el invitația de a lăsa recenzie pe Google**; nimeni nu e blocat.
+- Panou pentru patron: `/recenzie/admin` (parolă, vezi mai jos).
+
+Setări (variabile de mediu în Vercel):
+
+| Variabilă | Ce face |
+|---|---|
+| `BLOB_READ_WRITE_TOKEN` | stocarea privată a mesajelor (Vercel Blob). Fără ea, în producție formularul răspunde 503 și afișează linkul de WhatsApp |
+| `FEEDBACK_PASS` | parola panoului `/recenzie/admin` (utilizator implicit `admin`, schimbabil cu `FEEDBACK_USER`) |
+
+Linkul către fereastra de recenzie Google se pune în `src/data/site.ts`, câmpul `googleReviewUrl`. Șabloanele originale sunt în `sabloane/` (nefolosite la rulare).

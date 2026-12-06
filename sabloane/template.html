@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="{{FAVICON_B64}}">
+<title>Lasă-ne o părere · {{DOCTOR_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:{{GOLD}};
+    --gold-b:{{GOLD_B}};
+    --gold-d:{{GOLD_D}};
+    --bg:{{BG}};
+    --plum:{{PLUM}};
+    --ink:#ffffff;
+    --muted:#c9bfca;
+    --line:rgba(229,189,99,.22);
+    --serif:"Lora",Georgia,serif;
+    --sans:"Poppins",-apple-system,Segoe UI,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px 16px;overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 50% -5%, rgba(229,189,99,.16), transparent 60%),radial-gradient(50% 40% at 12% 110%, var(--plum), transparent 60%),radial-gradient(55% 45% at 92% 100%, rgba(229,189,99,.08), transparent 60%),linear-gradient(180deg,#120e12 0%, var(--bg) 45%, #0a080a 100%)}
+  #fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+  .card{position:relative;z-index:2;width:100%;max-width:430px;background:linear-gradient(180deg, rgba(28,22,28,.92), rgba(16,12,16,.96));border:1px solid var(--line);border-radius:26px;padding:30px 28px 26px;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(6px);overflow:hidden}
+  .card::before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;pointer-events:none;background:linear-gradient(140deg, rgba(229,189,99,.7), transparent 35%, transparent 65%, rgba(229,189,99,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6}
+  .logo{height:30px;margin:0 auto 20px;display:block;filter:drop-shadow(0 4px 10px rgba(229,189,99,.25))}
+  .portrait-wrap{position:relative;width:150px;height:150px;margin:0 auto 6px}
+  .portrait-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--gold-b),var(--gold-d),var(--gold));padding:3px;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));animation:spin 8s linear infinite;filter:drop-shadow(0 0 16px rgba(229,189,99,.4))}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .portrait{position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%, #2a2130, #14101580);box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
+  .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{PORTRAIT_POSITION}}}
+  .eyebrow{font-size:10.5px;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin:14px 0 8px}
+  h1{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.2;margin-bottom:12px;letter-spacing:.3px}
+  h1 .shine{background:linear-gradient(100deg,var(--gold) 0%,#fff6dd 20%,var(--gold-b) 40%,var(--gold) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 4.5s linear infinite}
+  @keyframes sweep{to{background-position:-250% 0}}
+  .lead{font-size:14.5px;color:var(--muted);line-height:1.55;margin-bottom:24px;font-weight:300}
+  .stars{display:flex;justify-content:center;gap:9px;margin-bottom:10px}
+  .star{font-size:42px;line-height:1;cursor:pointer;color:#3a3138;user-select:none;transition:transform .14s cubic-bezier(.2,1.5,.4,1),color .14s, text-shadow .14s}
+  .star:hover{transform:scale(1.22) translateY(-2px)}
+  .star.lit{color:var(--gold);text-shadow:0 0 18px rgba(229,189,99,.8),0 0 4px rgba(252,179,33,.6)}
+  .hint{font-size:12px;color:#8f8592;letter-spacing:.4px;margin-top:2px;font-weight:300}
+  .trust{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);font-size:12.5px;color:var(--muted);font-weight:300}
+  .trust b{color:var(--gold);font-weight:600;font-family:var(--serif)}
+  .view{display:none}
+  .view.active{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  textarea,input[type=text]{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 14px;outline:none;transition:border .15s,box-shadow .15s}
+  textarea{min-height:110px;resize:vertical;margin-top:4px}
+  input[type=text]{margin-top:11px}
+  textarea::placeholder,input::placeholder{color:#7d7480}
+  textarea:focus,input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(229,189,99,.12)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;justify-content:center}
+  .chip{font-size:12.5px;color:var(--muted);background:rgba(229,189,99,.08);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;transition:background .15s,color .15s}
+  .chip:hover{background:rgba(229,189,99,.18);color:#fff}
+  .btn{width:100%;border:none;border-radius:14px;cursor:pointer;padding:15px;font-family:var(--sans);font-size:15.5px;font-weight:600;color:#1a1206;background:linear-gradient(135deg,var(--gold-b),var(--gold));margin-top:16px;transition:transform .1s, box-shadow .2s;box-shadow:0 12px 30px -12px rgba(229,189,99,.7);letter-spacing:.2px}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 16px 36px -12px rgba(229,189,99,.85)}
+  .btn:active{transform:translateY(0)}
+  .back{background:none;border:none;color:#8f8592;font-size:12.5px;margin-top:15px;cursor:pointer;text-decoration:underline}
+  .fb-title{font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:9px;color:var(--gold)}
+  .fb-sub{font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:4px;font-weight:300}
+  .g-stars{font-size:30px;letter-spacing:4px;color:var(--gold);text-shadow:0 0 16px rgba(229,189,99,.7);margin:6px 0 4px}
+  .g-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:500;margin:12px 0 6px;color:var(--ink)}
+  .spin-l{width:30px;height:30px;border:3px solid rgba(255,255,255,.12);border-top-color:var(--gold);border-radius:50%;margin:16px auto 6px;animation:spin .8s linear infinite}
+  .ok-check{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2fd36f,#128a45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:2px auto 14px;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .foot{margin-top:20px;font-size:10.5px;color:#6a626d;font-weight:300;letter-spacing:.3px}
+  a.gold{color:var(--gold);font-weight:500;text-decoration:none}
+</style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="card">
+    <img class="logo" src="{{LOGO_B64}}" alt="{{DOCTOR_NAME}}">
+
+    <div id="view-rate" class="view active">
+      <div class="portrait-wrap">
+        <div class="portrait-ring"></div>
+        <div class="portrait"><img src="{{PORTRAIT_B64}}" alt="{{DOCTOR_NAME}}"></div>
+      </div>
+      <div class="eyebrow">{{SPECIALTY}}</div>
+      <h1>Cum a fost <span class="shine">experiența ta</span>?</h1>
+      <p class="lead">Părerea ta contează enorm. Durează 10 secunde.</p>
+      <div class="stars" id="stars">
+        <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+      </div>
+      <div class="hint">Apasă pe stele pentru a evalua</div>
+      <div class="trust">Alătură-te celor <b id="count">0</b> de {{TRUST_LINE}}</div>
+    </div>
+
+    <div id="view-compose" class="view">
+      <div class="ok-check" style="background:linear-gradient(135deg,var(--gold-b),var(--gold));color:#1a1206">★</div>
+      <h1 style="font-size:23px">Mulțumim <span class="shine">din suflet</span>!</h1>
+      <p class="lead" style="margin-bottom:6px">Scrie pe scurt cum a fost. Îți copiem textul, iar pe Google doar îl lipești și dai 5 stele.</p>
+      <textarea id="rv-text" placeholder="Ex: Experiență excelentă, recomand cu încredere!"></textarea>
+      <div class="chips" id="chips"></div>
+      <button class="btn" id="rv-go">Postează pe Google</button>
+      <button class="back" id="rv-skip">Doar deschide Google</button>
+    </div>
+
+    <div id="view-google" class="view">
+      <div class="ok-check" style="background:linear-gradient(135deg,var(--gold-b),var(--gold));color:#1a1206">✓</div>
+      <h1 style="font-size:23px">Ți-am copiat textul!</h1>
+      <p class="lead" style="margin-bottom:8px">Te ducem pe Google. Lipește textul (apasă lung în casetă, apoi Paste), alege 5 stele și trimite.</p>
+      <div class="g-stars" id="g-stars">★★★★★</div>
+      <div class="spin-l"></div>
+      <p class="hint">Nu se deschide? <a id="g-link" class="gold" href="#">Apasă aici</a></p>
+    </div>
+
+    <div id="view-feedback" class="view">
+      <div class="fb-title">Ne pare rău că nu a fost perfect.</div>
+      <p class="fb-sub">Spune-ne ce s-a întâmplat. Mesajul ajunge <b style="color:var(--gold)">direct și privat</b> la {{DOCTOR_NAME}}, care îl citește personal.</p>
+      <textarea id="fb-text" placeholder="Ce putem îmbunătăți? Cum reparăm lucrurile?"></textarea>
+      <input type="text" id="fb-contact" placeholder="Telefon sau email (opțional, să te putem contacta)">
+      <button class="btn" id="fb-send">Trimite feedbackul</button>
+      <button class="back" id="fb-back">← Înapoi</button>
+    </div>
+
+    <div id="view-thanks" class="view">
+      <div class="ok-check">✓</div>
+      <h1 style="font-size:23px">Mulțumim!</h1>
+      <p class="lead">Am primit mesajul tău. {{DOCTOR_NAME}} se va ocupa personal cât mai repede.</p>
+    </div>
+
+    <div class="foot">© {{DOCTOR_NAME}} · {{ADDRESS}}</div>
+  </div>
+
+<script>
+  const GOOGLE_REVIEW_URL = "{{GOOGLE_REVIEW_URL}}";
+  const FEEDBACK_ENDPOINT = "{{FEEDBACK_ENDPOINT}}";
+  const COUNT_TARGET = {{COUNT_TARGET}};
+  const SUGGESTIONS = {{SUGGESTIONS_JSON}};
+
+  const views={rate:'view-rate',compose:'view-compose',google:'view-google',feedback:'view-feedback',thanks:'view-thanks'};
+  function show(n){Object.values(views).forEach(id=>document.getElementById(id).classList.remove('active'));document.getElementById(views[n]).classList.add('active');}
+
+  (function(){const el=document.getElementById('count');const dur=1600;const t0=performance.now();
+    function step(t){const p=Math.min(1,(t-t0)/dur);const e=1-Math.pow(1-p,3);
+      el.textContent=(Math.floor(e*COUNT_TARGET)).toLocaleString('ro-RO')+(p===1?'+':'');
+      if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);})();
+
+  const stars=[...document.querySelectorAll('.star')];let chosen=0;
+  const paint=n=>stars.forEach(s=>s.classList.toggle('lit',+s.dataset.v<=n));
+  stars.forEach(s=>{
+    s.addEventListener('mouseenter',()=>paint(+s.dataset.v));
+    s.addEventListener('mouseleave',()=>paint(chosen));
+    s.addEventListener('click',e=>{chosen=+s.dataset.v;paint(chosen);
+      if(chosen>=4)burst(e.clientX,e.clientY);
+      setTimeout(()=>route(chosen),chosen>=4?520:260);});
+  });
+
+  function route(r){
+    if(r>=4){
+      const box=document.getElementById('chips');box.innerHTML='';
+      SUGGESTIONS.forEach(t=>{const c=document.createElement('div');c.className='chip';c.textContent=t;
+        c.onclick=()=>{document.getElementById('rv-text').value=t;};box.appendChild(c);});
+      show('compose');
+    }else{show('feedback');document.getElementById('fb-text').focus();}
+  }
+
+  function toGoogle(){
+    document.getElementById('g-link').href=GOOGLE_REVIEW_URL;
+    show('google');
+    const g=document.getElementById('g-stars');g.textContent='';
+    '★★★★★'.split('').forEach((c,i)=>setTimeout(()=>g.textContent+=c,120*i));
+    setTimeout(()=>{window.location.href=GOOGLE_REVIEW_URL;},1600);
+  }
+  document.getElementById('rv-go').addEventListener('click',()=>{
+    const t=document.getElementById('rv-text').value.trim();
+    if(t){try{navigator.clipboard.writeText(t);}catch(e){}}
+    toGoogle();
+  });
+  document.getElementById('rv-skip').addEventListener('click',toGoogle);
+
+  document.getElementById('fb-back').addEventListener('click',()=>{chosen=0;paint(0);show('rate');});
+  document.getElementById('fb-send').addEventListener('click',async()=>{
+    const msg=document.getElementById('fb-text').value.trim();
+    const contact=document.getElementById('fb-contact').value.trim();
+    if(!msg){document.getElementById('fb-text').focus();return;}
+    try{await fetch(FEEDBACK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({rating:chosen,mesaj:msg,contact})});}catch(e){}
+    show('thanks');
+  });
+
+  const cv=document.getElementById('fx'),ctx=cv.getContext('2d');let W,H,P;
+  function rz(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    P=Array.from({length:Math.min(60,Math.floor(W/22))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.3+.05,o:Math.random()*.5+.2,d:Math.random()*6.28}));}
+  rz();addEventListener('resize',rz);let tk=0;
+  (function loop(){tk+=.01;ctx.clearRect(0,0,W,H);
+    P.forEach(p=>{p.y-=p.s;p.x+=Math.sin(tk+p.d)*.15;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}
+      const fl=p.o*(.6+.4*Math.sin(tk*3+p.d));
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);
+      ctx.fillStyle='rgba(229,189,99,'+fl+')';ctx.shadowBlur=8;ctx.shadowColor='rgba(252,179,33,.7)';ctx.fill();});
+    requestAnimationFrame(loop);})();
+
+  function burst(x,y){const n=26;
+    for(let i=0;i<n;i++){const d=document.createElement('div');
+      const a=(i/n)*6.28,dist=60+Math.random()*70,sz=4+Math.random()*5;
+      d.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:${sz}px;height:${sz}px;border-radius:50%;background:${Math.random()>.5?'#E5BD63':'#FCB321'};z-index:9999;pointer-events:none;box-shadow:0 0 8px rgba(252,179,33,.9);transition:transform .7s cubic-bezier(.15,.7,.3,1),opacity .7s;`;
+      document.body.appendChild(d);
+      requestAnimationFrame(()=>{d.style.transform=`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px) scale(.2)`;d.style.opacity='0';});
+      setTimeout(()=>d.remove(),750);}}
+</script>
+</body>
+</html>

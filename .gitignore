@@ -42,3 +42,6 @@ next-env.d.ts
 
 # original storefront photo (people recognisable): keep local, publish locatie-bibis.jpg
 /public/adresa/adresa1.png
+
+# local review feedback (dev only)
+/.feedback/
