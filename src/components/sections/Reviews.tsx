@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 import { rating, reviews } from "@/data/reviews";
 import { site } from "@/data/site";
 import { ArrowIcon } from "../icons";
@@ -89,7 +90,21 @@ export default function Reviews() {
         </div>
       </div>
 
-      <div className="mt-14 flex flex-col gap-5 md:mt-20">
+      <div className="mx-auto mt-12 flex max-w-[1400px] flex-col items-start gap-4 px-5 md:mt-16 md:flex-row md:items-center md:justify-between md:px-10 lg:px-16">
+        <p className="display text-[clamp(1.8rem,3.4vw,2.8rem)]">
+          Ai mâncat la noi? <span className="accent font-normal text-gold">Spune-ne cum a fost.</span>
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/recenzie" className="btn btn-primary">
+            Lasă o recenzie <ArrowIcon />
+          </Link>
+          <a href={site.googleReviewUrl ?? site.googleReviewsHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            Direct pe Google
+          </a>
+        </div>
+      </div>
+
+      <div className="mt-14 flex flex-col gap-5 md:mt-12">
         {rows.map((row, i) => (
           <div key={i} data-row className={`flex gap-5 ${i % 2 ? "pl-[10vw]" : "pl-5 md:pl-16"}`}>
             {[...row, ...row].map((r, k) => (

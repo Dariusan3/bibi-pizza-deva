@@ -1,5 +1,6 @@
 import { nav, site } from "@/data/site";
 import { GlovoIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "../icons";
+import Link from "next/link";
 import Logo from "../Logo";
 import Socials from "../Socials";
 
@@ -36,6 +37,11 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/recenzie" className="text-cream/80 hover:text-cream">
+                  Lasă o recenzie
+                </Link>
+              </li>
               <li>
                 <a href="#comanda" className="text-cream/80 hover:text-cream">
                   Comandă
