@@ -12,8 +12,8 @@ export const site = {
   phoneHref: "tel:0729640633",
   phoneIntl: "+40729640633",
   /** al doilea număr, din meniul tipărit */
-  phone2Display: "0771 538 367",
-  phone2Href: "tel:0771538367",
+  phone2Display: "0771 538 376",
+  phone2Href: "tel:0771538376",
   whatsappHref:
     "https://wa.me/40729640633?text=" +
     encodeURIComponent("Bună! Aș dori să comand o pizza. 🍕"),

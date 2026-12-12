@@ -18,7 +18,7 @@ Generous and unpretentious, never fine-dining stiff. No em dashes in copy.
 
 ## Facts we may state (confirmed by owner materials, 2026-11-28)
 - Slogan: "pizza cu suflet pentru toți" (logo). Description (Google): gustul care îți aduce bucurie în fiecare zi, ingrediente proaspete, multă pasiune, pofta ta e prioritatea.
-- Address: Strada Mihai Eminescu, 330172 Deva. Phones 0729 640 633 and 0771 538 367 (menu).
+- Address: Strada Mihai Eminescu, 330172 Deva. Phones 0729 640 633 and 0771 538 376 (menu).
 - Social: Facebook (profile.php?id=61595353293385), TikTok @bibis.pizza.deva, Glovo store. Links in src/data/site.ts.
 - Livrare GRATUITĂ în Deva (surroundings: ask by phone). Takeaway. Reduceri elevi în locație cu carnetul. Opțiuni vegetariene.
 - Open daily 12:00 – 03:00 (owner, 2026-12-05). Owner claim: "singurii din Deva care livrează noaptea".
